@@ -1,0 +1,150 @@
+.disabled {
+  opacity: 0.4;
+  pointer-events: none; 
+}
+
+.hidden {
+  display:none !important;
+}
+
+.typed {
+    color: var(--primary-color);
+}
+
+.theme-color {
+  color: var(--primary-color);
+}
+
+.spaced {
+  margin-right: 2vw;
+  margin-left: 2vw;
+}
+
+i {
+  cursor: pointer;
+}
+
+.spaced-left {
+  margin-left: 2vw;
+}
+
+:host ::ng-deep .success {
+  color: var(--primary-color);
+}
+
+:host ::ng-deep .fail {
+  color: #E55666;
+}
+
+:host ::ng-deep .space-fail {
+  background-color: #E55666; 
+  opacity: 40;
+}
+
+
+.center-container {
+  display: flex;
+  justify-content: center;
+  align-items:center;
+}
+
+:host {
+  ::ng-deep .text-dropdown {
+    min-width: 340px;
+  }
+
+  .p-dropdown-open {
+    background-color: #222024;
+  }
+
+  .p-dropdown-items-wrapper {
+    background-color: black;
+  }
+
+  ::ng-deep .p-dropdown-item {
+    background-color: black;
+  }
+}
+
+.dropdown-item {
+  text-align:center;
+  font-family:'Times New Roman', Times, serif;
+  font-size: 20px;
+}
+
+.type-area-theme {
+  background-color: #1E1C1E;
+  outline-style: solid;
+  outline-width: 1px;
+  outline-color: var(--primary-color);
+  font-family:'Times New Roman', Times, serif;
+}
+
+.rounded-top {
+  border-top-right-radius: 10px;
+  border-top-left-radius: 10px;
+}
+
+.round-bottom {
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+
+.type-scroller div {
+  width: 38vw;
+  height: 8vh;
+  margin-top: 4vh;
+  display: flex;
+  align-items:center;
+  white-space:nowrap;
+  font-size: 18px;
+  overflow:hidden;
+  white-space:pre;
+}
+
+#words {
+  text-align: right;
+  direction:rtl;
+}
+
+.active-word-span {
+  margin-right: 2px;
+}
+
+.word-span {
+  margin-left: 2px;
+  margin-right: 2px;
+}
+
+.typed-container {
+  width:76vw;
+  height: 24vh;
+  font-family:'Times New Roman', Times, serif;
+  font-size: 16px;
+  overflow-y: scroll;
+}
+
+.title-container div {
+  width: 76vw;
+  height: 8vh;
+  margin-top: 4vh;
+  display: flex;
+  align-items:center;
+  white-space:nowrap;
+  font-size: 24px;
+}
+
+.readout {
+  font-size: 22px;
+  margin-right:6px;
+}
+
+.verdy {
+  font-family: Cambria;
+  font-size: 20px;
+}
+
+[contenteditable]:focus {
+  outline: 0px solid transparent;
+}

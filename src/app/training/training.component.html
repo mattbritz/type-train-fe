@@ -1,0 +1,98 @@
+<div class="tv-content">
+    <div class="center-container">
+        <!-- Start button -->
+        <span *ngIf="state !== State.TESTING; else replayBlock" class="spaced theme-color">
+            <i class="pi pi-play" style="font-size: 24px" [ngClass]="{disabled: !selectedTag}" (click)="startTest()"></i>
+        </span>
+        <ng-template #replayBlock>
+            <span class="spaced theme-color">
+                <i class="pi pi-replay" style="font-size: 24px" (click)="startTest()"></i>
+            </span>
+        </ng-template>
+        <!-- Test selection dropdown -->
+        <p-dropdown [options]="textItems" [(ngModel)]="selectedTag" (onChange)="onTextChange()"
+            styleClass="text-dropdown" [disabled]="state === State.TESTING">
+            <ng-template let-selectedItem pTemplate="selectedItem">
+                <div class="dropdown-item"> {{ selectedTag ? selectedTag.title : 'Select Typing Text' }} </div>
+            </ng-template>
+            <ng-template let-item pTemplate="item">
+                <div class="dropdown-item"> {{ item.label }} </div>
+            </ng-template>
+        </p-dropdown>
+        <!-- Edit button -->
+        <span *ngIf="state !== State.TESTING; else stopBlock" class="spaced theme-color">
+            <i class="pi pi-pencil" style="font-size: 24px" [ngClass]="{disabled: !selectedTag}" (click)="editModeClicked()" ></i>
+        </span>
+        <!-- Stop button -->
+        <ng-template #stopBlock>
+            <span class="spaced theme-color">
+                <i class="pi pi-times" style="font-size: 24px" (click)="cancelTest()"></i>
+            </span>
+        </ng-template>
+        <!-- Create button -->
+        <span class="theme-color">
+            <i class="pi pi-plus" [ngClass]="{disabled: state === State.TESTING}" style="font-size: 24px"
+                (click)="createClicked()"></i>
+        </span>
+    </div>
+    <div [ngClass]="{disabled: disableText()}">
+        <!-- The text that scrolls by -->
+        <div class="center-container type-scroller" [ngClass]="{hidden: state === State.EDIT}">
+            <div id="words" class="type-area-theme" style="border-top-left-radius:10px">
+                <bdi id="bdi">
+                </bdi>
+            </div>
+            <div class="type-area-theme" style="border-top-right-radius:10px">
+                <span>{{ remainingText }}</span>
+            </div>
+        </div>
+        <!-- Title in edit mode -->
+        <div class="center-container title-container rounded-top" [ngClass]="{hidden: state !== State.EDIT}">
+            <div class="center-container type-area-theme">
+                <p id="title" contenteditable="true"></p>
+            </div>
+        </div>
+        <!-- This area is filled with the user's typed text -->
+        <div class="center-container">
+            <div class="typed-container type-area-theme round-bottom">
+                <div class="spaced">
+                    <p [ngClass]="{disabled: state !== State.EDIT}" id="edit-body" contenteditable="true"></p>
+                    <span id="typed-area"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Edit mode buttons -->
+    <div class="center-container" *ngIf="state === State.EDIT" style="margin-top:20px">
+        <span class="spaced theme-color ">
+            <i class="pi pi-download" [ngClass]="{disabled: false}" style="font-size: 28px" (click)="createNewClicked()"
+                pTooltip="Create New"></i>
+        </span>
+        <span class="spaced theme-color ">
+            <i class="pi pi-save" [ngClass]="{disabled: !selectedTag}" style="font-size: 28px" (click)="saveClicked()"
+                pTooltip="Save"></i>
+        </span>
+        <span class="spaced theme-color">
+            <i class="pi pi-trash" [class.disabled]="disableDelete()" style="font-size: 28px"
+                (click)="deleteClicked()" pTooltip="Delete"></i>
+        </span>
+    </div>
+    <!-- Post test readout -->
+    <div class="center-container" *ngIf="state === State.FINISHED" style="margin-top: 4vh">
+        <div class="spaced">
+            <span class="theme-color readout">WPM</span> <span class="verdy">{{ tState.wpm.toFixed(2) }}</span>
+        </div>
+        <div class="spaced">
+            <span class="theme-color readout">CPM</span> <span class="verdy">{{ tState.cpm.toFixed(2) }}</span>
+        </div>
+        <div class="spaced">
+            <span class="theme-color readout">Errors</span> <span class="verdy">{{ tState.misses.length }}</span>
+        </div>
+        <div class="spaced">
+            <span class="theme-color readout">Missed Spaces</span> <span class="verdy">{{ tState.missedSpaces }}</span>
+        </div>
+        <div class="spaced">
+            <span class="theme-color readout">Backspaces</span> <span class="verdy">{{ tState.backspaces }}</span>
+        </div>
+    </div>
+</div>

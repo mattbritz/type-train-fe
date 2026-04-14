@@ -1,0 +1,35 @@
+html {
+    --bc: #222024;
+    background-color: var(--bc);
+    color: #e8e8e8;
+}
+
+.tv-content {
+    width: 100vw;
+    margin-top: 12vh;
+}
+
+/* width */
+::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #36343b;
+  }
+  
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #49454f;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #655f6e;
+  }
+
+  ::selection {
+    color: black;
+    background: var(--primary-color);
+  }
