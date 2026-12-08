@@ -1,0 +1,6 @@
+# QA environments. The platform sets image.tag to the PR's head commit, and sets publicUrl.
+# The cluster pulls private GHCR images with its own credentials, so no image pull secret is needed here.
+qaAccess: {}
+  # Test logins QA needs, matching what the seed creates. Test values only, never real ones. For example:
+  # loginEmail: qa@example.test
+  # loginPassword: qa-only-password

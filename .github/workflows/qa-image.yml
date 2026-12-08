@@ -1,0 +1,16 @@
+# Builds the QA image for each PR labeled ready-for-qa, using the shared workflow in SW-Process.
+# The SW-Process platform then creates the PR's QA environment from that image.
+# A green check here means only that the image built. The QA agent's verdict is reported separately.
+name: QA image
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled]
+jobs:
+  build:
+    permissions:
+      contents: read
+      packages: write
+      pull-requests: write
+    uses: mattbritz/SW-Process/.github/workflows/qa-image.yml@main
+    with:
+      project: type-train-fe

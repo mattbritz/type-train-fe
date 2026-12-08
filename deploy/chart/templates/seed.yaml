@@ -1,0 +1,32 @@
+{{- if .Values.seed.enabled }}
+# Seeds after every install or upgrade. Argo CD runs Helm hooks like this one after each sync.
+# hook-succeeded deletes the Job once it succeeds. Argo CD puts a finalizer on hook Jobs, and a finished
+# Job left behind kept a closed PR's namespace from being deleted. A failed seed Job stays, for its logs.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: seed
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 6
+  template:
+    spec:
+      {{- include "app.seedPod" . | nindent 6 }}
+---
+# Never runs on its own. QA reseeds with: kubectl create job reseed --from=cronjob/seed
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: seed
+spec:
+  suspend: true
+  schedule: "0 0 1 1 *"
+  jobTemplate:
+    spec:
+      backoffLimit: 6
+      template:
+        spec:
+          {{- include "app.seedPod" . | nindent 10 }}
+{{- end }}

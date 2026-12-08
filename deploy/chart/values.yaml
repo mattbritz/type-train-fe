@@ -1,0 +1,32 @@
+# Defaults shared by QA environments and sandboxes. values-qa.yaml and values-sandbox.yaml override them.
+# The platform supplies the ingress, network policy and quota, so this chart has none of those.
+
+image:
+  repository: ghcr.io/mattbritz/type-train-fe
+  tag: latest                # QA sets the PR's head commit; Skaffold sets its own tag
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+containerPort: 8080      # the port the app listens on; the Service named app exposes it on 80
+health:
+  path: /healthz             # must return 200 once the app can serve (contract: health check)
+
+publicUrl: ""                # the environment's URL, set by the platform; passed to the app as PUBLIC_URL
+env: {}                      # plain environment variables. Outside integrations stay off unless test credentials are set.
+extraEnvFrom: []             # environment loaded from Secrets or ConfigMaps, such as an add-on's connection details
+
+resources:                   # nginx serving static files needs very little
+  requests: {cpu: 10m, memory: 32Mi}
+  limits: {cpu: 200m, memory: 128Mi}
+
+seed:
+  enabled: false             # nothing to seed: the app has no database of its own
+  # Runs after each install or upgrade, and when QA reseeds. It must be safe to run more than once.
+  command: ["sh", "-c", "echo 'Replace with the project seed command.'"]
+  resources:
+    requests: {cpu: 25m, memory: 64Mi}
+    limits: {cpu: 250m, memory: 256Mi}
+
+qaAccess: {}                 # test logins QA needs, rendered into the qa-access ConfigMap
+
+# Add-ons such as a database are chart dependencies. See SW-Process addons/<name>/README.md.

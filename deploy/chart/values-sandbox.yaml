@@ -1,0 +1,3 @@
+# Code Monkey sandboxes. Skaffold builds the image locally, loads it into k3d,
+# and sets image.repository and image.tag itself.
+qaAccess: {}

@@ -1,0 +1,11 @@
+{{- with .Values.qaAccess }}
+# Test logins QA needs to exercise the app. Test values only.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: qa-access
+data:
+  {{- range $key, $value := . }}
+  {{ $key }}: {{ $value | quote }}
+  {{- end }}
+{{- end }}

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: type-train-fe
+description: Runs type-train-fe in SW-Process QA environments and Code Monkey sandboxes.
+type: application
+version: 0.1.0

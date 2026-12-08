@@ -1,0 +1,25 @@
+# Code Monkey sandboxes: `skaffold run -p sandbox` builds the image locally, loads it into k3d,
+# and deploys the chart into the sandbox slot named by your kubeconfig.
+apiVersion: skaffold/v4beta11
+kind: Config
+metadata:
+  name: type-train-fe
+profiles:
+  - name: sandbox
+    build:
+      artifacts:
+        - image: app            # Skaffold exposes it to the chart as IMAGE_REPO_app and IMAGE_TAG_app
+          docker:
+            dockerfile: Dockerfile
+      local:
+        push: false
+    deploy:
+      helm:
+        releases:
+          - name: type-train-fe
+            chartPath: deploy/chart
+            valuesFiles:
+              - deploy/chart/values-sandbox.yaml
+            setValueTemplates:
+              image.repository: "{{.IMAGE_REPO_app}}"
+              image.tag: "{{.IMAGE_TAG_app}}"
