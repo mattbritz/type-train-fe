@@ -31,5 +31,5 @@ html {
 
   ::selection {
     color: black;
-    background: var(--primary-color);
+    background: var(--p-primary-color);
   }

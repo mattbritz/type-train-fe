@@ -1,30 +1,13 @@
+import { NgModule, provideZoneChangeDetection } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
-import { InputTextModule } from 'primeng/inputtext';
-import { InputTextareaModule } from 'primeng/inputtextarea';
-import { InputNumberModule } from 'primeng/inputnumber';
-import { ButtonModule } from 'primeng/button';
-import { TableModule } from 'primeng/table';
-import { DialogModule } from 'primeng/dialog';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
-import { RadioButtonModule } from 'primeng/radiobutton';
-import { RatingModule } from 'primeng/rating';
-import { ToolbarModule } from 'primeng/toolbar';
-import { ConfirmationService } from 'primeng/api';
-import { TabViewModule } from 'primeng/tabview';
-import { PanelModule } from 'primeng/panel';
-import { DropdownModule } from 'primeng/dropdown';
-
-// Mine
-import { TabMenuModule } from 'primeng/tabmenu';
-import { FieldsetModule } from 'primeng/fieldset';
-
+import { provideHttpClient } from '@angular/common/http';
+import { providePrimeNG } from 'primeng/config';
+import { SelectModule } from 'primeng/select';
 
 import { AppComponent } from './app.component';
 import { TrainingComponent } from './training/training.component';
+import { TypeTrainTheme } from './theme';
 
 @NgModule({
     declarations: [
@@ -33,27 +16,21 @@ import { TrainingComponent } from './training/training.component';
     ],
     imports: [
         BrowserModule,
-        BrowserAnimationsModule,
         FormsModule,
-        TableModule,
-        HttpClientModule,
-        InputTextModule,
-        DialogModule,
-        ToolbarModule,
-        ConfirmDialogModule,
-        RatingModule,
-        InputNumberModule,
-        InputTextareaModule,
-        RadioButtonModule,
-        ButtonModule,
-        TabMenuModule,
-        FieldsetModule,
-        TabViewModule,
-        PanelModule,
-        DropdownModule,
+        SelectModule,
     ],
     providers: [
-        ConfirmationService,
+        provideZoneChangeDetection({ eventCoalescing: true }),
+        provideHttpClient(),
+        providePrimeNG({
+            theme: {
+                preset: TypeTrainTheme,
+                options: {
+                    // The app is always dark; `app-dark` is set on <html> in index.html.
+                    darkModeSelector: '.app-dark',
+                },
+            },
+        }),
     ],
     bootstrap: [AppComponent]
 })

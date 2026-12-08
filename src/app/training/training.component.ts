@@ -1,7 +1,5 @@
-import { identifierModuleUrl } from '@angular/compiler';
-import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { SelectItem } from 'primeng/api';
-import { fromEvent, Subscription, timer } from 'rxjs';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { fromEvent, Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators'
 import { TextTag, TypingText, Miss, TestState, ResultReply, TextItem } from '../model/models';
 import { DataService } from '../services/data.service';
@@ -9,6 +7,7 @@ import { DataService } from '../services/data.service';
 
 @Component({
   selector: 'training',
+  standalone: false,
   templateUrl: './training.component.html',
   styleUrls: ['./training.component.scss']
 })
