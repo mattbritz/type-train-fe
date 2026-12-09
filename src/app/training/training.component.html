@@ -10,15 +10,16 @@
             </span>
         </ng-template>
         <!-- Test selection dropdown -->
-        <p-dropdown [options]="textItems" [(ngModel)]="selectedTag" (onChange)="onTextChange()"
+        <p-select [options]="textItems" [(ngModel)]="selectedTag" (onChange)="onTextChange()"
+            optionLabel="label" optionValue="value" placeholder="Select Typing Text"
             styleClass="text-dropdown" [disabled]="state === State.TESTING">
-            <ng-template let-selectedItem pTemplate="selectedItem">
+            <ng-template #selectedItem>
                 <div class="dropdown-item"> {{ selectedTag ? selectedTag.title : 'Select Typing Text' }} </div>
             </ng-template>
-            <ng-template let-item pTemplate="item">
+            <ng-template #item let-item>
                 <div class="dropdown-item"> {{ item.label }} </div>
             </ng-template>
-        </p-dropdown>
+        </p-select>
         <!-- Edit button -->
         <span *ngIf="state !== State.TESTING; else stopBlock" class="spaced theme-color">
             <i class="pi pi-pencil" style="font-size: 24px" [ngClass]="{disabled: !selectedTag}" (click)="editModeClicked()" ></i>

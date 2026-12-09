@@ -1,10 +1,8 @@
-import { ListRange } from '@angular/cdk/collections';
 import { HttpClient } from '@angular/common/http';
-import { splitClasses } from '@angular/compiler';
 import { EventEmitter, Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { of } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { ResultReply, TextItem, TextTag, TypingText } from '../model/models';
+import { ResultReply, TextTag, TypingText } from '../model/models';
 
 @Injectable({
   providedIn: 'root'

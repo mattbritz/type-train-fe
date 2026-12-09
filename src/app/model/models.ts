@@ -4,7 +4,7 @@ export class TextTag {
     id?: string;
     title: string;
 
-    constructor(title, id?) {
+    constructor(title: any, id: any) {
         this.title = title;
         this.id = id;
     }
@@ -15,7 +15,7 @@ export class TextItem implements SelectItem {
     value: TextTag;
     styleClass?: string;
     icon?: string;
-    title: string;
+    title?: string;
     disabled?: boolean;
 
     constructor(tag: TextTag) {
@@ -61,6 +61,6 @@ constructor(
   
 
 export class ResultReply {
-    successful: boolean;
+    successful?: boolean;
     result: any;
 }
